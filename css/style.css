@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0C0B09;
+  --surface:     #141210;
+  --surface-2:   #1C1A17;
+  --surface-3:   #252220;
+  --border:      rgba(245, 166, 35, 0.08);
+  --border-mid:  rgba(255, 255, 255, 0.05);
+
+  --text-primary:   #EDE7DA;
+  --text-secondary: #685E52;
+  --text-muted:     #3A3530;
+
+  --accent:       #F5A623;
+  --accent-light: #F8B94A;
+  --accent-glow:  rgba(245, 166, 35, 0.18);
+  --accent-dim:   rgba(245, 166, 35, 0.10);
+
+  --danger:       #E05540;
+  --danger-dim:   rgba(224, 85, 64, 0.10);
+  --mint:         #5ABF8A;
+  --mint-dim:     rgba(90, 191, 138, 0.10);
+
+  --font-display: 'Space Mono', monospace;
+  --font-ui:      'Outfit', sans-serif;
+
+  --r-card: 24px;
+  --r-btn:  14px;
+  --gap:    8px;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 45%,
+      rgba(245, 166, 35, 0.05) 0%,
+      transparent 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Card ─────────────────────────────────────────── */
+
+.calc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  width: 400px;
+  padding: 22px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 80px rgba(0, 0, 0, 0.6),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  /* Subtle top highlight */
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+/* ── Display ──────────────────────────────────────── */
+
+.calc-display {
+  padding: 6px 2px 20px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.calc-history {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-height: 18px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.calc-result {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.12s ease, color 0.2s ease;
+}
+
+.calc-result.display-error {
+  font-size: 13px !important;
+  color: var(--danger);
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: right;
+}
+
+/* Divider */
+.calc-divider {
+  height: 1px;
+  background: var(--border-mid);
+  margin-bottom: 18px;
+}
+
+/* ── Button grid ──────────────────────────────────── */
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.btn {
+  height: 62px;
+  border: none;
+  border-radius: var(--r-btn);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.12s ease,
+    box-shadow       0.12s ease,
+    transform        0.08s ease;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.93);
+  transition: transform 0.05s ease;
+}
+
+/* Number */
+.btn-num {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.btn-num:hover {
+  background: var(--surface-3);
+  box-shadow:
+    0 0 0 1px rgba(255,200,100,0.10),
+    0 1px 0 rgba(255,255,255,0.04) inset;
+}
+
+/* Operator */
+.btn-op {
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 19px;
+}
+.btn-op:hover {
+  background: var(--accent-dim);
+  box-shadow:
+    0 0 0 1px rgba(245,166,35,0.22),
+    0 1px 0 rgba(255,255,255,0.04) inset;
+}
+
+/* Special: CE and backspace */
+.btn-special {
+  background: var(--surface-2);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-special:hover {
+  background: var(--danger-dim);
+  box-shadow: 0 0 0 1px rgba(224,85,64,0.20);
+}
+
+/* Util: ± and decimal */
+.btn-util {
+  background: var(--surface-2);
+  color: var(--mint);
+  font-size: 17px;
+}
+.btn-util:hover {
+  background: var(--mint-dim);
+  box-shadow: 0 0 0 1px rgba(90,191,138,0.20);
+}
+
+/* Equal */
+.btn-eq {
+  background: var(--accent);
+  color: #0C0B09;
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow:
+    0 4px 20px rgba(245, 166, 35, 0.30),
+    0 1px 0 rgba(255,255,255,0.20) inset;
+}
+.btn-eq:hover {
+  background: var(--accent-light);
+  box-shadow:
+    0 6px 28px rgba(245, 166, 35, 0.40),
+    0 1px 0 rgba(255,255,255,0.20) inset;
+}
+.btn-eq:active {
+  box-shadow: 0 2px 10px rgba(245, 166, 35, 0.20);
+}
+
+/* Zero spans 2 columns */
+.btn-span2 {
+  grid-column: span 2;
+  text-align: center;
+  /*padding-left: 22px;*/
+}
+
+/* ── Keyboard feedback classes (applied by controller) ── */
+
+.btn.bt-gd-ck {
+  background: var(--surface-3) !important;
+}
+.btn.bt-ac-ck {
+  background: var(--accent-dim) !important;
+  box-shadow: 0 0 0 1px rgba(245,166,35,0.30) !important;
+}
+.btn.bt-eq-ck {
+  background: var(--accent-light) !important;
+  box-shadow: 0 6px 28px rgba(245, 166, 35, 0.40) !important;
+}
+.btn.bt-shw-ck {
+  /* combined with the above */
+}
+
+/* ── Scrollbar (if ever needed) ──────────────────── */
+::-webkit-scrollbar { display: none; }

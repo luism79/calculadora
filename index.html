@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <link rel="icon" href="./img/calculator.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="text/javascript" src="./src/helpers/SysUtils.js"></script>
+  <script type="text/javascript" src="./src/controller/CalculatorController.js"></script>
+  <script type="text/javascript" src="./src/services/Calculator.js"></script>
+  <script type="text/javascript" src="./src/views/FormCalcView.js"></script>
+  <script type="text/javascript" src="./src/lib.js"></script>
+</head>
+
+<body>
+  <div class="calc-card">
+
+    <!-- Display -->
+    <div class="calc-display">
+      <div class="calc-history" id="idValue2">&nbsp;</div>
+      <div class="calc-result" id="idValue">0</div>
+    </div>
+
+    <div class="calc-divider"></div>
+
+    <!-- Buttons (4-column grid) -->
+    <div class="calc-buttons">
+
+      <!-- Row 1: functions -->
+      <button class="btn btn-special" id="btn27" type="button" title="Limpar (Esc)">CE</button>
+      <button class="btn btn-special" id="btn8" type="button" title="Apagar (Backspace)">&#9003;</button>
+      <button class="btn btn-util" id="btn120" type="button" title="Sinal (F9)">&#177;</button>
+      <button class="btn btn-op" id="btn47" type="button">&divide;</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-num" id="btn55" type="button">7</button>
+      <button class="btn btn-num" id="btn56" type="button">8</button>
+      <button class="btn btn-num" id="btn57" type="button">9</button>
+      <button class="btn btn-op" id="btn42" type="button">&times;</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-num" id="btn52" type="button">4</button>
+      <button class="btn btn-num" id="btn53" type="button">5</button>
+      <button class="btn btn-num" id="btn54" type="button">6</button>
+      <button class="btn btn-op" id="btn45" type="button">&minus;</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-num" id="btn49" type="button">1</button>
+      <button class="btn btn-num" id="btn50" type="button">2</button>
+      <button class="btn btn-num" id="btn51" type="button">3</button>
+      <button class="btn btn-op" id="btn43" type="button">&plus;</button>
+
+      <!-- Row 5: 0 spans 2 cols -->
+      <button class="btn btn-num" id="btn48" type="button">0</button>
+      <button class="btn btn-util" id="btn46" type="button">,</button>
+      <button class="btn btn-eq btn-span2" id="btn13" type="button">=</button>
+
+    </div>
+  </div>
+</body>
+
+</html>
